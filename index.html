@@ -7,19 +7,21 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Public+Sans:wght@400;900&display=swap');
-        body { font-family: 'Public Sans', sans-serif; background-color: #f0f0f0; touch-action: manipulation; }
+        body { font-family: 'Public Sans', sans-serif; background-color: #f0f0f0; touch-action: manipulation; overflow-x: hidden; }
         .brutalist-card { background: white; border: 4px solid black; box-shadow: 8px 8px 0px 0px black; transition: all 0.1s ease; }
         .brutalist-card:active { transform: translate(4px, 4px); box-shadow: 0px 0px 0px 0px black; }
         .brutalist-btn { border: 4px solid black; box-shadow: 4px 4px 0px 0px black; font-family: 'Archivo Black', sans-serif; text-transform: uppercase; }
         .brutalist-btn:active { transform: translate(2px, 2px); box-shadow: 0px 0px 0px 0px black; }
         .title-text { font-family: 'Archivo Black', sans-serif; -webkit-text-stroke: 1.5px black; color: white; }
+        .loading-dots:after { content: ' .'; animation: dots 1s steps(5, end) infinite;}
+        @keyframes dots { 0%, 20% { content: ' .'; } 40% { content: ' ..'; } 60% { content: ' ...'; } 80%, 100% { content: ''; } }
     </style>
 </head>
 <body class="min-h-screen p-4 flex flex-col items-center">
 
     <main id="app" class="w-full max-w-md">
         
-        <!-- VIEW 1: LANDING -->
+        <!-- LANDING -->
         <section id="view-landing" class="flex flex-col gap-8 mt-12">
             <header class="text-center">
                 <h1 class="text-6xl title-text mb-2 tracking-tighter">VOICE<br>BRIDGE</h1>
@@ -37,65 +39,56 @@
             </div>
         </section>
 
-        <!-- VIEW 2: SETUP -->
+        <!-- SETUP -->
         <section id="view-setup" class="hidden mt-8">
             <div class="brutalist-card p-6 bg-white">
                 <h2 class="text-2xl font-black mb-4 uppercase">Link Devices</h2>
-                <p class="text-sm font-bold mb-4">Type a "Secret Word" on both phones to connect them.</p>
-                <input type="text" id="room-input" placeholder="SECRET WORD" class="w-full border-4 border-black p-4 font-black text-2xl uppercase mb-6 focus:bg-yellow-50 outline-none">
+                <p class="text-sm font-bold mb-4 italic">Both phones must use the exact same word.</p>
+                <input type="text" id="room-input" placeholder="SECRET WORD" class="w-full border-4 border-black p-4 font-black text-2xl uppercase mb-6 focus:bg-yellow-50 outline-none placeholder:text-gray-300">
                 <button id="connect-btn" class="w-full brutalist-btn bg-black text-white py-5 text-xl">CONNECT LINK</button>
-                <button onclick="location.reload()" class="w-full mt-4 font-bold underline">GO BACK</button>
+                <button onclick="location.reload()" class="w-full mt-4 font-bold underline text-sm">CANCEL</button>
             </div>
         </section>
 
-        <!-- VIEW 3: CHILD INTERFACE -->
+        <!-- CHILD -->
         <section id="view-child" class="hidden">
             <div class="flex justify-between items-center mb-6">
                 <div id="status-child" class="px-4 py-2 bg-green-400 border-4 border-black font-black text-sm uppercase">LINKED</div>
-                <button onclick="location.reload()" class="font-bold underline text-sm uppercase">Reset</button>
+                <button onclick="location.reload()" class="font-bold underline text-sm uppercase text-black">Reset</button>
             </div>
-
             <div class="grid grid-cols-2 gap-4">
                 <button onclick="sendSignal('Eat')" class="brutalist-card bg-orange-400 h-44 flex flex-col items-center justify-center">
-                    <span class="text-6xl mb-2">🍎</span>
-                    <span class="font-black text-2xl">EAT</span>
+                    <span class="text-6xl mb-2">🍎</span><span class="font-black text-2xl">EAT</span>
                 </button>
                 <button onclick="sendSignal('Drink')" class="brutalist-card bg-blue-400 h-44 flex flex-col items-center justify-center">
-                    <span class="text-6xl mb-2">🥤</span>
-                    <span class="font-black text-2xl">DRINK</span>
+                    <span class="text-6xl mb-2">🥤</span><span class="font-black text-2xl">DRINK</span>
                 </button>
                 <button onclick="sendSignal('Bathroom')" class="brutalist-card bg-green-400 h-44 flex flex-col items-center justify-center">
-                    <span class="text-6xl mb-2">🚻</span>
-                    <span class="font-black text-2xl">WC</span>
+                    <span class="text-6xl mb-2">🚻</span><span class="font-black text-2xl">WC</span>
                 </button>
                 <button onclick="sendSignal('Help')" class="brutalist-card bg-red-500 text-white h-44 flex flex-col items-center justify-center">
-                    <span class="text-6xl mb-2">🆘</span>
-                    <span class="font-black text-2xl">HELP</span>
+                    <span class="text-6xl mb-2">🆘</span><span class="font-black text-2xl">HELP</span>
                 </button>
                 <button onclick="sendSignal('Happy')" class="brutalist-card bg-yellow-300 h-44 flex flex-col items-center justify-center">
-                    <span class="text-6xl mb-2">😊</span>
-                    <span class="font-black text-2xl">HAPPY</span>
+                    <span class="text-6xl mb-2">😊</span><span class="font-black text-2xl">HAPPY</span>
                 </button>
                 <button onclick="sendSignal('Sleep')" class="brutalist-card bg-purple-400 h-44 flex flex-col items-center justify-center">
-                    <span class="text-6xl mb-2">🌙</span>
-                    <span class="font-black text-2xl">SLEEP</span>
+                    <span class="text-6xl mb-2">🌙</span><span class="font-black text-2xl">SLEEP</span>
                 </button>
             </div>
         </section>
 
-        <!-- VIEW 4: PARENT INTERFACE -->
+        <!-- PARENT -->
         <section id="view-parent" class="hidden">
             <div class="flex justify-between items-center mb-6">
                 <div id="status-parent" class="px-4 py-2 bg-green-400 border-4 border-black font-black text-sm uppercase italic">MONITORING</div>
-                <button onclick="location.reload()" class="font-bold underline text-sm uppercase">Reset</button>
+                <button onclick="location.reload()" class="font-bold underline text-sm uppercase text-black">Reset</button>
             </div>
-
             <div id="active-alert" class="hidden brutalist-card bg-yellow-400 p-10 text-center mb-8 border-dashed border-8 animate-pulse">
                 <p class="text-xl font-black uppercase mb-2 italic">I NEED:</p>
                 <h2 id="alert-text" class="text-7xl font-black">---</h2>
                 <button onclick="dismissAlert()" class="mt-8 brutalist-btn bg-white px-10 py-4 text-xl">DISMISS</button>
             </div>
-
             <div class="brutalist-card bg-white p-6">
                 <h3 class="font-black border-b-4 border-black mb-4 uppercase text-xl italic">Recent Log</h3>
                 <ul id="log-list" class="space-y-3 max-h-60 overflow-y-auto font-bold text-lg">
@@ -103,7 +96,6 @@
                 </ul>
             </div>
         </section>
-
     </main>
 
     <script type="module">
@@ -111,31 +103,44 @@
         import { getFirestore, doc, setDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
         import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
 
-        const firebaseConfig = JSON.parse(__firebase_config);
+        /** * MANDATORY: Replace the object below with your Firebase Config.
+         * Find this in Firebase Console -> Project Settings -> Your Apps -> Web App.
+         */
+        const firebaseConfig = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_PROJECT_ID.appspot.com",
+            messagingSenderId: "YOUR_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
         const auth = getAuth(app);
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'voice-bridge-v2';
+        const COLLECTION_PATH = 'artifacts/voicebridge-v2/public/data/rooms';
 
-        let currentRole = null; // 'child' or 'parent'
+        let currentRole = null;
         let secretWord = '';
         let lastTimestamp = 0;
 
-        // --- Routing ---
         window.showView = (view, role = null) => {
             if (role) currentRole = role;
             document.querySelectorAll('section').forEach(s => s.classList.add('hidden'));
             document.getElementById(`view-${view}`).classList.remove('hidden');
         };
 
-        // --- Connection Logic ---
         document.getElementById('connect-btn').addEventListener('click', async () => {
-            secretWord = document.getElementById('room-input').value.trim().toLowerCase();
+            secretWord = document.getElementById('room-input').value.trim().toLowerCase().replace(/\s+/g, '-');
             if (!secretWord) return toast("ENTER A WORD!");
+            
+            const btn = document.getElementById('connect-btn');
+            btn.disabled = true;
+            btn.textContent = "CONNECTING...";
 
             try {
                 await signInAnonymously(auth);
-                const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', secretWord);
+                const roomRef = doc(db, COLLECTION_PATH, secretWord);
                 
                 if (currentRole === 'child') {
                     showView('child');
@@ -144,15 +149,16 @@
                     startMonitoring(roomRef);
                 }
             } catch (err) {
-                toast("CONN ERROR");
+                btn.disabled = false;
+                btn.textContent = "CONNECT LINK";
+                toast("AUTH ERROR - CHECK CONFIG");
                 console.error(err);
             }
         });
 
-        // --- Child Mode: Send Signal ---
         window.sendSignal = async (action) => {
-            if (!secretWord) return;
-            const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', secretWord);
+            if (!secretWord || !auth.currentUser) return;
+            const roomRef = doc(db, COLLECTION_PATH, secretWord);
             try {
                 await setDoc(roomRef, {
                     msg: action,
@@ -160,41 +166,33 @@
                     sender: auth.currentUser.uid
                 });
                 toast(`SENT: ${action.toUpperCase()}`);
-            } catch (e) {
-                toast("FAILED TO SEND");
+            } catch (e) { 
+                toast("FAILED TO SEND"); 
             }
         };
 
-        // --- Parent Mode: Receive Signal ---
         function startMonitoring(roomRef) {
+            lastTimestamp = Date.now();
             onSnapshot(roomRef, (snap) => {
                 const data = snap.data();
                 if (!data || !data.time) return;
-
+                
                 const msgTime = data.time.toMillis();
-                // Only act on new messages (sent after listener started)
                 if (msgTime > lastTimestamp) {
                     lastTimestamp = msgTime;
                     triggerAlert(data.msg);
                 }
-            }, (err) => toast("LISTEN ERROR"));
-            
-            // Set initial timestamp to current server time
-            lastTimestamp = Date.now();
+            }, (err) => toast("DATA ERROR"));
         }
 
         function triggerAlert(action) {
-            // Speech
             const speech = new SpeechSynthesisUtterance(action);
-            speech.rate = 0.85;
-            speech.pitch = 1.1;
+            speech.rate = 0.9;
             window.speechSynthesis.speak(speech);
-
-            // UI
+            
             document.getElementById('alert-text').textContent = action.toUpperCase();
             document.getElementById('active-alert').classList.remove('hidden');
-
-            // Log
+            
             const log = document.getElementById('log-list');
             if (log.querySelector('.italic')) log.innerHTML = '';
             const li = document.createElement('li');
@@ -203,24 +201,21 @@
             log.prepend(li);
         }
 
-        window.dismissAlert = () => {
-            document.getElementById('active-alert').classList.add('hidden');
-        };
-
+        window.dismissAlert = () => document.getElementById('active-alert').classList.add('hidden');
+        
         function toast(msg) {
             const t = document.createElement('div');
-            t.className = "fixed top-10 left-1/2 -translate-x-1/2 bg-black text-white px-6 py-3 font-black brutalist-card z-[100] border-white border-2";
+            t.className = "fixed top-10 left-1/2 -translate-x-1/2 bg-black text-white px-6 py-3 font-black brutalist-card z-[100] border-white border-2 text-center whitespace-nowrap";
             t.textContent = msg;
             document.body.appendChild(t);
-            setTimeout(() => t.remove(), 2000);
+            setTimeout(() => t.remove(), 2500);
         }
 
-        // Handle Speech unlock for iOS/Mobile browsers
-        document.addEventListener('click', () => {
+        // Unlock audio on first touch (Essential for iOS/Mobile)
+        document.addEventListener('touchstart', () => {
             const silent = new SpeechSynthesisUtterance("");
             window.speechSynthesis.speak(silent);
         }, { once: true });
-
     </script>
 </body>
 </html>
